@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
+  --background: #fef3c7;
+  --foreground: #1f2937;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --primary-yellow: #fbbf24;
+  --primary-black: #000000;
+  --accent-red: #ef4444;
+  --accent-blue: #3b82f6;
+  --accent-green: #10b981;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+    sans-serif;
+  font-weight: 500;
+}
+
+/* Neo Brutalism Animations */
+@keyframes brutalist-shake {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-2deg);
+  }
+  75% {
+    transform: rotate(2deg);
+  }
+}
+
+.brutalist-shake {
+  animation: brutalist-shake 0.3s ease-in-out;
+}
+
+/* Custom shadows for depth */
+.brutalist-shadow {
+  box-shadow: 8px 8px 0px 0px #000;
+}
+
+.brutalist-shadow-lg {
+  box-shadow: 12px 12px 0px 0px #000;
+}
+
+/* Hover effects */
+.brutalist-hover:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 12px 12px 0px 0px #000;
+  transition: all 0.2s ease;
+}
+
+/* Typography */
+.brutalist-text {
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Button styles */
+.brutalist-btn {
+  border: 4px solid #000;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+}
+
+.brutalist-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px #000;
 }
